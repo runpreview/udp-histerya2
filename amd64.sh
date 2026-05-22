@@ -58,7 +58,7 @@ mkdir -p /etc/zivpn
 mkdir -p /etc/zivpn/backups
 
 echo -e "${CYAN}[INFO] Mengunduh file konfigurasi default...${RESET}"
-if wget -q "https://raw.githubusercontent.com/zahidbd2/udp-zivpn/main/config.json" \
+if wget -q "https://raw.githubusercontent.com/runpreview/udp-histerya2/main/config.json" \
     -O /etc/zivpn/config.json; then
     echo -e "${GREEN}[OK] File konfigurasi berhasil diunduh.${RESET}"
 else
@@ -195,9 +195,9 @@ if [[ -z "$NET_IFACE" ]]; then
 else
     iptables -t nat -A PREROUTING \
         -i "$NET_IFACE" \
-        -p udp --dport 6000:19999 \
+        -p udp --dport 500:19999 \
         -j DNAT --to-destination :5667
-    echo -e "${GREEN}[OK] Port forwarding UDP 6000-19999 → 5667 berhasil dikonfigurasi.${RESET}"
+    echo -e "${GREEN}[OK] Port forwarding UDP 500-19999 → 5667 berhasil dikonfigurasi.${RESET}"
 fi
 
 # Buka port di UFW
