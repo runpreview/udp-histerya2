@@ -1,5 +1,5 @@
 {
-  "listen": ":553",
+  "listen": "5667",
    "cert": "/etc/zivpn/zivpn.crt",
    "key": "/etc/zivpn/zivpn.key",
    "obfs":"zivpn",
